@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#081321" /><title>ABAP RESTful Application Programming Model | Preeti Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css" /></head>
+<body><div class="ambient ambient-one"></div>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PREETI PATEL<span class="brand-sub">SAP TECHNOLOGY</span></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html#about">About</a><a href="index.html#expertise">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#journey">Experience</a><a href="cds.html">CDS</a><a href="rap.html" aria-current=page>RAP</a><a href="cap.html">CAP</a><a href="btp.html">BTP</a><a href="resume.html">Resume</a><a href="index.html#contact" class="nav-cta">Let's connect <span>↗</span></a></nav></header>
+<main class="page"><div class="section-kicker">LEARN / RAP</div><h1 id="top">ABAP RESTful Application Programming Model</h1><p class="lede">RAP is the standard way to build transactional apps and OData services on S/4HANA and ABAP Cloud. You model data in CDS, describe behaviour declaratively, and the framework handles locking, transactions and the service layer.</p>
+<h2>Architecture</h2><div class="arch"><div><b>Database table</b><small>Persistence for the business object</small></div><div><b>CDS data model</b><small>Root view entity with child entities linked by compositions</small></div><div><b>Behavior definition</b><small>Declares create, update, delete, actions, validations and determinations</small></div><div><b>Behavior implementation</b><small>An ABAP class holding your custom logic</small></div><div><b>Projection layer</b><small>Projection view and behavior shaped for one specific service</small></div><div><b>Service definition and binding</b><small>Publish as an OData V2 or V4 UI service or a Web API</small></div><div><b>Fiori Elements app</b><small>The UI is generated from annotations</small></div></div>
+<h2>Key concepts</h2><div class="concepts"><article><h3>Managed vs unmanaged</h3><p>Managed: the framework performs create, update and delete. Unmanaged: you write the save logic yourself.</p></article><article><h3>Determination</h3><p>Calculates or fills values automatically when data changes.</p></article><article><h3>Validation</h3><p>Checks data on save and blocks invalid input with a message.</p></article><article><h3>Action</h3><p>A custom operation such as Approve or Reject.</p></article><article><h3>Draft</h3><p>Lets users save unfinished work before it becomes active data.</p></article><article><h3>EML</h3><p>Entity Manipulation Language: READ ENTITIES and MODIFY ENTITIES to work with business objects in ABAP.</p></article></div>
+<h2>Where I have used it</h2><ul class="used"><li>Developed RAP business objects using ABAP Cloud in S/4HANA Public Cloud</li><li>Built RAP reports and analytical queries on top of custom CDS views</li><li>Added custom logic with in-app BAdIs alongside RAP development</li></ul>
+<h2>Try it yourself</h2><div class="panel"><article class="topic"><h3>Create a managed RAP business object</h3><p>In the managed scenario, the RAP framework handles create, update, delete and locking for you. You describe the behaviour in a behavior definition (BDEF) and write code only for custom logic.</p><ol><li>Create the root CDS view entity (ZI_Travel) as shown in the CDS tab.</li><li>Right-click the view → New Behavior Definition, choose &quot;Managed&quot;.</li><li>Set the persistent table, lock master and the operations you need.</li><li>Add a mapping between CDS field names and table columns.</li><li>Create a projection view and a service definition, then a service binding (OData V4 – UI).</li><li>Publish the binding and use Preview to test in Fiori Elements.</li></ol><pre><code>managed implementation in class zbp_i_travel unique;
+strict ( 2 );
+define behavior for ZI_Travel alias Travel
+persistent table ztravel
+lock master
+authorization master ( instance )
+{
+  create; update; delete;
+  field ( readonly : update ) TravelId;
+  validation checkCustomer on save { create; field CustomerId; }
+  mapping for ztravel { TravelId = travel_id; CustomerId = customer_id; TotalPrice = total_price; }
+}</code></pre></article><article class="topic"><h3>Add a validation</h3><p>A validation runs on save and blocks bad data by filling the failed and reported structures.</p><ol><li>Declare the validation in the BDEF (see line above) and use the quick fix to generate the class method.</li><li>Read the changed records with READ ENTITIES in local mode.</li><li>Add each invalid record to failed and a message to reported.</li><li>Activate and test by saving a travel without a customer.</li></ol><pre><code>METHOD checkCustomer.
+  READ ENTITIES OF zi_travel IN LOCAL MODE
+    ENTITY Travel FIELDS ( CustomerId )
+    WITH CORRESPONDING #( keys ) RESULT DATA(travels).
+  LOOP AT travels INTO DATA(travel) WHERE CustomerId IS INITIAL.
+    APPEND VALUE #( %tky = travel-%tky ) TO failed-travel.
+    APPEND VALUE #( %tky = travel-%tky
+      %msg = new_message_with_text(
+        severity = if_abap_behv_message=&gt;severity-error
+        text = &#x27;Customer is required&#x27; ) ) TO reported-travel.
+  ENDLOOP.
+ENDMETHOD.</code></pre></article></div>
+<p class="note">Object names such as ZI_Travel and ztravel are examples. Use your own names and follow your system's naming rules.</p>
+<div class="pager"><a href="cap.html" class="button button-primary">Next: CAP <span>↗</span></a></div></main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PREETI PATEL<span class="brand-sub">SAP TECHNOLOGY</span></span></a><span>© <span id="year"></span> Preeti Patel.</span><a href="#top">BACK TO TOP ↑</a></footer>
+<script src="script.js"></script></body></html>

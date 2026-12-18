@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="theme-color" content="#081321" /><title>Core Data Services | Preeti Patel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css" /></head>
+<body><div class="ambient ambient-one"></div>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PREETI PATEL<span class="brand-sub">SAP TECHNOLOGY</span></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html#about">About</a><a href="index.html#expertise">Skills</a><a href="index.html#projects">Projects</a><a href="index.html#journey">Experience</a><a href="cds.html" aria-current=page>CDS</a><a href="rap.html">RAP</a><a href="cap.html">CAP</a><a href="btp.html">BTP</a><a href="resume.html">Resume</a><a href="index.html#contact" class="nav-cta">Let's connect <span>↗</span></a></nav></header>
+<main class="page"><div class="section-kicker">LEARN / CDS</div><h1 id="top">Core Data Services</h1><p class="lede">Core Data Services (CDS) is how SAP defines data models in the database layer. Instead of writing SQL inside ABAP programs, you describe business data once as views and reuse it for reports, analytics, OData services and RAP.</p>
+<h2>Architecture</h2><div class="arch"><div><b>Database tables</b><small>Raw data stored in SAP HANA</small></div><div><b>Basic (interface) views</b><small>One view per business entity with readable field names, for example ZI_Travel</small></div><div><b>Composite views</b><small>Combine basic views and add calculations and associations</small></div><div><b>Consumption (projection) views</b><small>Shape the data for one app or report and add UI annotations, for example ZC_Travel</small></div><div><b>Consumers</b><small>Fiori apps, analytical queries, OData services and RAP business objects</small></div></div>
+<h2>Key concepts</h2><div class="concepts"><article><h3>View entity</h3><p>The modern view type (define view entity). It replaces older DDIC-based CDS views.</p></article><article><h3>Association</h3><p>A lightweight join to related data that is only read when needed.</p></article><article><h3>Annotations</h3><p>Metadata such as @UI, @Semantics and @Analytics that tells apps how to show the data.</p></article><article><h3>Access control (DCL)</h3><p>Row-level authorization so each user only sees permitted data.</p></article><article><h3>Parameters and functions</h3><p>Input parameters, CASE expressions and built-in date and string functions.</p></article></div>
+<h2>Where I have used it</h2><ul class="used"><li>Built basic, composite and consumption CDS views for business reporting</li><li>Created custom CDS views and custom analytical queries</li><li>Applied authorizations through access controls</li></ul>
+<h2>Try it yourself</h2><div class="panel"><article class="topic"><h3>Build a CDS view entity with an association</h3><p>A CDS view entity is the data model layer of modern ABAP. It selects from a table, renames fields to readable names, and exposes associations so other views can reach related data without hard joins.</p><ol><li>In ADT (Eclipse), right-click your package → New → Other ABAP Repository Object → Core Data Services → Data Definition.</li><li>Name it ZI_Travel and choose the &quot;Define View Entity&quot; template.</li><li>Select from your table, alias each field, and mark the key.</li><li>Add an association to the related entity and expose it in the field list.</li><li>Activate (Ctrl+3) and press F8 to preview the data.</li></ol><pre><code>@AccessControl.authorizationCheck: #CHECK
+define view entity ZI_Travel
+  as select from ztravel
+  association [0..1] to ZI_Customer as _Customer
+    on $projection.CustomerId = _Customer.CustomerId
+{
+  key travel_id   as TravelId,
+      customer_id as CustomerId,
+      total_price as TotalPrice,
+      _Customer
+}</code></pre></article><article class="topic"><h3>Restrict data with a DCL access control</h3><p>Access control (DCL) filters rows per user at the database level. Without it, a view marked #CHECK returns nothing to normal users.</p><ol><li>Create New → Access Control for the view ZI_Travel.</li><li>Write a grant statement with the condition that limits rows.</li><li>Activate and test with a user that has and a user that lacks the authorization.</li></ol><pre><code>@EndUserText.label: &#x27;Travel access&#x27;
+@MappingRole: true
+define role ZI_TRAVEL {
+  grant select on ZI_Travel
+    where CountryCode = &#x27;IN&#x27;;
+}</code></pre></article></div>
+<p class="note">Object names such as ZI_Travel and ztravel are examples. Use your own names and follow your system's naming rules.</p>
+<div class="pager"><a href="rap.html" class="button button-primary">Next: RAP <span>↗</span></a></div></main>
+<footer class="footer"><a class="brand" href="index.html"><span class="brand-mark">P</span><span>PREETI PATEL<span class="brand-sub">SAP TECHNOLOGY</span></span></a><span>© <span id="year"></span> Preeti Patel.</span><a href="#top">BACK TO TOP ↑</a></footer>
+<script src="script.js"></script></body></html>
