@@ -13,3 +13,8 @@
 @media(max-width:1000px){.menu-toggle{display:block}.nav{display:none;position:absolute;top:81px;left:0;right:0;padding:20px;background:#0b1a2a;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px;z-index:9}.nav.open{display:flex}.nav-cta{text-align:center}.topbar{position:relative}}
 @media(max-width:700px){.concepts{grid-template-columns:1fr}.page{padding:50px 21px 40px}}
 @media print{.topbar,.footer,.noprint,.ambient{display:none!important}body{background:#fff}.page *{color:#111!important;background:none!important;border-color:#bbb!important}.page{padding:0}}
+
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.concepts-card{padding:22px;border:1px solid var(--line);border-radius:8px;background:#0c1b2b}.concepts-card h3{font:700 16px var(--display);margin:0 0 12px;color:#9fd0ff}.concepts-card p{font-size:12px;line-height:1.8;color:#9aadc0;margin:0 0 10px}.concepts-card b{color:#d5e6f6}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.badges span{font-size:11px;color:#a9c5df;background:#17304a;border:1px solid #294663;border-radius:20px;padding:7px 13px}
+.contact-form{display:grid;gap:10px;padding:20px 0;border-bottom:1px solid var(--line)}.contact-form input,.contact-form textarea{font:14px var(--font);padding:12px 14px;background:#0c1b2b;border:1px solid var(--line);border-radius:6px;color:var(--text)}.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}.contact-form button{justify-self:start;border:0;cursor:pointer;color:#fff}
+@media(max-width:850px){.case-grid{grid-template-columns:1fr}}

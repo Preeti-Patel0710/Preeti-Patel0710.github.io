@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#081321" />
+  <meta property="og:type" content="website"><meta property="og:title" content="Preeti Patel | SAP Technical Lead"><meta property="og:description" content="SAP ABAP, RAP, CDS, CAP and BTP. Projects, learning guides and resume."><meta property="og:image" content="https://preeti-patel0710.github.io/profile.jpg"><meta property="og:url" content="https://preeti-patel0710.github.io/"><meta name="twitter:card" content="summary_large_image">
   <meta name="description" content="Preeti Patel — SAP Technical Lead, ABAP Development. SAP ABAP Cloud, RAP, CDS, OData, S/4HANA and SAP BTP." />
   <title>Preeti Patel | SAP Technical Lead</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -95,8 +96,45 @@
       </div>
     </section>
 
+    <section class="section-wrap section" id="cases">
+      <div class="section-kicker">04 / CASE STUDIES</div>
+      <div class="section-heading"><h2>Problems I have solved<span class="accent">.</span></h2><p class="section-intro">Real work from my resume, described without client details.</p></div>
+      <div class="case-grid"><article class="concepts-card"><h3>Reusable reporting layer on S/4HANA Private Cloud</h3><p><b>Problem.</b> Business reports needed consistent data from many tables.</p><p><b>Approach.</b> Basic, composite and consumption CDS views, plus custom ABAP reports where needed.</p><p><b>Outcome.</b> Reports and analytical queries share one governed data model. Supported UAT and go-live.</p></article><article class="concepts-card"><h3>Clean-core extensions on S/4HANA Public Cloud</h3><p><b>Problem.</b> The business needed custom data and logic without modifying standard SAP.</p><p><b>Approach.</b> RAP business objects with ABAP Cloud, Key User Extensibility fields, In-App BAdIs and ATC-compliant code.</p><p><b>Outcome.</b> Extensions built to stay upgrade-safe and move cleanly through transports.</p></article><article class="concepts-card"><h3>Rule-driven business forms</h3><p><b>Problem.</b> Output documents needed text that changes with business rules.</p><p><b>Approach.</b> Adobe Forms with BRF+ labels, with defects traced through debugging.</p><p><b>Outcome.</b> Rule changes are made in BRF+ without touching form code.</p></article></div>
+    </section>
+
+    <section class="section-wrap section" id="code">
+      <div class="section-kicker">05 / CODE SAMPLES</div>
+      <div class="section-heading"><h2>How I write it<span class="accent">.</span></h2><p class="section-intro">Short examples of the patterns I use. They are written for illustration and are not client code.</p></div>
+      <div class="panel"><article class="topic"><h3>CDS view with an association</h3><pre><code>@AccessControl.authorizationCheck: #CHECK
+define view entity ZI_Travel
+  as select from ztravel
+  association [0..1] to ZI_Customer as _Customer
+    on $projection.CustomerId = _Customer.CustomerId
+{
+  key travel_id   as TravelId,
+      customer_id as CustomerId,
+      total_price as TotalPrice,
+      _Customer
+}</code></pre></article><article class="topic"><h3>RAP validation</h3><pre><code>METHOD checkCustomer.
+  READ ENTITIES OF zi_travel IN LOCAL MODE
+    ENTITY Travel FIELDS ( CustomerId )
+    WITH CORRESPONDING #( keys ) RESULT DATA(travels).
+  LOOP AT travels INTO DATA(travel) WHERE CustomerId IS INITIAL.
+    APPEND VALUE #( %tky = travel-%tky ) TO failed-travel.
+    APPEND VALUE #( %tky = travel-%tky
+      %msg = new_message_with_text(
+        severity = if_abap_behv_message=&gt;severity-error
+        text = &#x27;Customer is required&#x27; ) ) TO reported-travel.
+  ENDLOOP.
+ENDMETHOD.</code></pre></article><article class="topic"><h3>CAP Node.js handler</h3><pre><code>module.exports = (srv) =&gt; {
+  srv.before(&#x27;CREATE&#x27;, &#x27;Books&#x27;, (req) =&gt; {
+    if (req.data.stock &lt; 0) req.error(400, &#x27;Stock cannot be negative&#x27;);
+  });
+};</code></pre></article></div>
+    </section>
+
     <section class="section-wrap section journey-section" id="journey">
-      <div class="section-kicker">04 / PROFESSIONAL JOURNEY</div>
+      <div class="section-kicker">06 / PROFESSIONAL JOURNEY</div>
       <div class="section-heading"><h2>Experience & direction<span class="accent">.</span></h2><p class="section-intro">A growing SAP career spanning enterprise ABAP development and modern S/4HANA / cloud application work.</p></div>
       <div class="timeline">
         <div class="timeline-item"><div class="timeline-marker"></div><div class="timeline-date">NOV 2026 – PRESENT</div><div class="timeline-body"><h3>Technical Lead – ABAP Development</h3><div class="timeline-org">HCLTech</div><p>Leading technical delivery on SAP BTP, building applications with the Cloud Application Programming Model (CAP).</p><div class="tags"><span>SAP BTP</span><span>CAP</span><span>Node.js</span></div></div></div>
@@ -104,6 +142,7 @@
         <div class="timeline-item"><div class="timeline-marker"></div><div class="timeline-date">SEP 2021 – JAN 2026</div><div class="timeline-body"><h3>SAP ABAP Consultant</h3><div class="timeline-org">Infosys Ltd.</div><p>Joined as a system engineer trainee and moved into SAP ABAP. Worked on reports, Adobe Forms, enhancements, function modules, object-oriented ABAP, BRF+ and DDIC objects, and handled production support tickets within SLA.</p><div class="tags"><span>OOABAP</span><span>BRF+</span><span>DDIC</span><span>Adobe Forms</span></div></div></div>
       </div>
       <div class="cert-card"><div class="cert-emblem">✳</div><div><span class="cert-label">CERTIFICATION</span><h3>SAP Certified Associate – Back-End Developer – ABAP Cloud</h3><p>Also Infosys Certified SAP ABAP and S/4HANA Technical ABAP Professional.</p></div><span class="cert-check">CERTIFIED</span></div>
+      <div class="badges"><span>✓ Infosys Certified SAP ABAP Professional Consultant</span><span>✓ Infosys Certified SAP S/4HANA Technical ABAP Professional Consultant</span></div>
     </section>
 
     <section class="closing section-wrap">
@@ -111,10 +150,11 @@
     </section>
 
     <section class="section-wrap section contact-section" id="contact">
-      <div class="section-kicker">05 / CONTACT</div>
+      <div class="section-kicker">07 / CONTACT</div>
       <div class="contact-grid"><div><h2>Let’s connect<span class="accent">.</span></h2><p class="section-intro">For SAP opportunities, technical discussions and professional networking.</p></div><div class="contact-links">
         <a href="mailto:patelpreeti0612@gmail.com" class="contact-link"><span class="contact-icon">✉</span><span><small>EMAIL</small><b>patelpreeti0612@gmail.com</b></span><span>↗</span></a>
         <a href="https://www.linkedin.com/in/preeti-patel-43940232b" target="_blank" rel="noreferrer" class="contact-link"><span class="contact-icon">in</span><span><small>LINKEDIN</small><b>Preeti Patel on LinkedIn</b></span><span>↗</span></a>
+        <form class="contact-form" id="cf"><input name="n" placeholder="Your name" required><input name="e" type="email" placeholder="Your email" required><textarea name="m" rows="4" placeholder="Your message" required></textarea><button class="button button-primary" type="submit">Send message</button></form>
         <div class="contact-location"><span>⌖</span> India · Open to professional connections</div>
       </div></div>
     </section>
